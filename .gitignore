@@ -1,0 +1,23 @@
+# Local Grafana exports and project-specific configuration
+/Dashboards/
+json/grafana-projects.json
+json/grafana-token-exports.sh
+
+# Local secrets and overrides
+.env
+*.env
+*.local
+*.local.sh
+*.local.json
+
+# Python/runtime files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS/editor files
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/

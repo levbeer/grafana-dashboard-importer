@@ -1,0 +1,16 @@
+{
+  "dashboards_dir": "../examples/dashboards",
+  "dashboard_glob": "**/*.json",
+  "overwrite": true,
+  "tag_from_local_folder": true,
+  "projects": [
+    {
+      "name": "Demo Project",
+      "grafana_url": "https://grafana.example.com",
+      "api_token": "env:GRAFANA_TOKEN",
+      "folder": "Imported Dashboards",
+      "domain_id": "demo-domain",
+      "datasource_uid": "demo-datasource"
+    }
+  ]
+}
