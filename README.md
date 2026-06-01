@@ -107,14 +107,3 @@ For each dashboard and target project, the script:
 - adds the local dashboard category as a tag.
 
 The importer runs in strict mode: the first config, auth, API, or network error stops the run so partial failures are visible immediately.
-
-## Privacy Checklist Before Publishing
-
-Before pushing to a public repository, run:
-
-```bash
-git status --ignored --short
-git check-ignore -v Dashboards json/grafana-projects.json json/grafana-token-exports.sh
-```
-
-Only the importer, examples, and documentation should be tracked. Real dashboards and real configs should appear as ignored files.
