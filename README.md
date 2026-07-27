@@ -130,22 +130,6 @@ python3 -m unittest discover -s tests -v
 ./grafana-import --dry-run --summary
 ```
 
-## Security before publishing
-
-Never commit a real token, even to an example file. Prefer short-lived Grafana
-service account tokens injected through protected CI variables or mounted
-secret files. If a token appears in a tracked working file, revoke and replace
-it even if the change was not committed.
-
-Check repository scope before pushing:
-
-```bash
-git status --ignored --short
-git check-ignore -v Dashboards 'Basic Dashborad' \
-  json/grafana-projects.json json/grafana-token-exports.sh
-git grep -n 'glsa_'
-```
-
 See [docs/DEVOPS.md](docs/DEVOPS.md) or the
 [Ukrainian DevOps guide](docs/DEVOPS_UA.md) for setup, permissions,
 idempotency, rollback, and the complete configuration reference.
