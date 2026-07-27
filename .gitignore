@@ -1,5 +1,6 @@
 # Local Grafana exports and project-specific configuration
 /Dashboards/
+/Basic Dashborad/
 json/grafana-projects.json
 json/grafana-token-exports.sh
 

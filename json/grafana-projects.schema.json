@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/levbeer/grafana-dashboard-importer/grafana-projects.schema.json",
+  "title": "Grafana Dashboard Importer Configuration",
+  "type": "object",
+  "required": [
+    "projects"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "dashboards_dir": {
+      "type": "string"
+    },
+    "dashboard_glob": {
+      "type": "string"
+    },
+    "exclude_globs": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "grafana_url": {
+      "$ref": "#/$defs/url"
+    },
+    "api_token": {
+      "type": "string"
+    },
+    "basic_auth_username": {
+      "type": "string"
+    },
+    "basic_auth_password": {
+      "type": "string"
+    },
+    "org_id": {
+      "$ref": "#/$defs/stringOrInteger"
+    },
+    "headers": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "user_agent": {
+      "type": "string"
+    },
+    "timeout_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "retries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "retry_backoff_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tls_insecure_skip_verify": {
+      "type": "boolean"
+    },
+    "ca_file": {
+      "type": "string"
+    },
+    "folder": {
+      "type": "string"
+    },
+    "folder_title": {
+      "type": "string"
+    },
+    "folder_uid": {
+      "type": "string"
+    },
+    "new_folder_uid": {
+      "type": "string"
+    },
+    "create_folders": {
+      "type": "boolean"
+    },
+    "folder_from_local_folder": {
+      "type": "boolean"
+    },
+    "overwrite": {
+      "type": "boolean"
+    },
+    "preserve_uids": {
+      "type": "boolean"
+    },
+    "tag_from_local_folder": {
+      "type": "boolean"
+    },
+    "tags": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "title_prefix": {
+      "type": "string"
+    },
+    "title_suffix": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "refresh": {
+      "$ref": "#/$defs/stringOrNumber"
+    },
+    "domain_id": {},
+    "variables": {
+      "type": "object"
+    },
+    "datasource_uid": {
+      "$ref": "#/$defs/stringOrNumber"
+    },
+    "datasource_uid_map": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "message": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/stringOrNumber"
+      }
+    },
+    "stringOrInteger": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "stringOrNumber": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "grafana_url": {
+          "$ref": "#/$defs/url"
+        },
+        "api_token": {
+          "type": "string"
+        },
+        "basic_auth_username": {
+          "type": "string"
+        },
+        "basic_auth_password": {
+          "type": "string"
+        },
+        "org_id": {
+          "$ref": "#/$defs/stringOrInteger"
+        },
+        "headers": {
+          "$ref": "#/$defs/stringMap"
+        },
+        "user_agent": {
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_backoff_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tls_insecure_skip_verify": {
+          "type": "boolean"
+        },
+        "ca_file": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        },
+        "folder_title": {
+          "type": "string"
+        },
+        "folder_uid": {
+          "type": "string"
+        },
+        "new_folder_uid": {
+          "type": "string"
+        },
+        "create_folders": {
+          "type": "boolean"
+        },
+        "folder_from_local_folder": {
+          "type": "boolean"
+        },
+        "overwrite": {
+          "type": "boolean"
+        },
+        "preserve_uids": {
+          "type": "boolean"
+        },
+        "tag_from_local_folder": {
+          "type": "boolean"
+        },
+        "tags": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "title_prefix": {
+          "type": "string"
+        },
+        "title_suffix": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "refresh": {
+          "$ref": "#/$defs/stringOrNumber"
+        },
+        "domain_id": {},
+        "variables": {
+          "type": "object"
+        },
+        "datasource_uid": {
+          "$ref": "#/$defs/stringOrNumber"
+        },
+        "datasource_uid_map": {
+          "$ref": "#/$defs/stringMap"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

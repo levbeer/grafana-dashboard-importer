@@ -1,16 +1,36 @@
 {
+  "$schema": "./grafana-projects.schema.json",
   "dashboards_dir": "../examples/dashboards",
   "dashboard_glob": "**/*.json",
+  "exclude_globs": [
+    "**/*.backup.json"
+  ],
   "overwrite": true,
+  "preserve_uids": false,
+  "create_folders": true,
+  "folder_from_local_folder": true,
   "tag_from_local_folder": true,
+  "timeout_seconds": 60,
+  "retries": 2,
+  "retry_backoff_seconds": 1,
+  "message": "Managed dashboard import",
+  "tags": [
+    "managed-by:grafana-import"
+  ],
+  "variables": {},
+  "datasource_uid_map": {},
   "projects": [
     {
       "name": "Demo Project",
+      "enabled": true,
       "grafana_url": "https://grafana.example.com",
       "api_token": "env:GRAFANA_TOKEN",
+      "org_id": 1,
       "folder": "Imported Dashboards",
       "domain_id": "demo-domain",
-      "datasource_uid": "demo-datasource"
+      "datasource_uid": "demo-datasource",
+      "timezone": "browser",
+      "refresh": "30s"
     }
   ]
 }

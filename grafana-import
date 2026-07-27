@@ -1,24 +1,43 @@
-#!/usr/bin/env zsh
-set -euo pipefail
+#!/bin/sh
+set -eu
 
-ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-TOKEN_FILE="$ROOT_DIR/json/grafana-token-exports.sh"
-LOCAL_CONFIG_FILE="$ROOT_DIR/json/grafana-projects.json"
+ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+TOKEN_FILE=${GRAFANA_TOKEN_FILE:-"$ROOT_DIR/json/grafana-token-exports.sh"}
+LOCAL_CONFIG_FILE=${GRAFANA_IMPORT_CONFIG:-"$ROOT_DIR/json/grafana-projects.json"}
 EXAMPLE_CONFIG_FILE="$ROOT_DIR/json/grafana-projects.example.json"
 SCRIPT_FILE="$ROOT_DIR/py/import_grafana_dashboards.py"
 
+for argument in "$@"; do
+  case "$argument" in
+    -h|--help|--version)
+      exec python3 -B "$SCRIPT_FILE" "$@"
+      ;;
+  esac
+done
+
 CONFIG_FILE="$LOCAL_CONFIG_FILE"
-if [[ ! -f "$CONFIG_FILE" ]]; then
+if [ ! -f "$CONFIG_FILE" ]; then
   CONFIG_FILE="$EXAMPLE_CONFIG_FILE"
   echo "warning: local config not found: $LOCAL_CONFIG_FILE" >&2
   echo "using public example config: $CONFIG_FILE" >&2
 fi
 
-if [[ -f "$TOKEN_FILE" ]]; then
-  source "$TOKEN_FILE"
-else
-  echo "warning: token file not found: $TOKEN_FILE" >&2
-  echo "copy json/grafana-token-exports.example.sh to json/grafana-token-exports.sh and fill tokens" >&2
+if [ -f "$TOKEN_FILE" ]; then
+  # shellcheck disable=SC1090
+  . "$TOKEN_FILE"
 fi
 
+has_config=false
+for argument in "$@"; do
+  case "$argument" in
+    --config|--config=*)
+      has_config=true
+      break
+      ;;
+  esac
+done
+
+if [ "$has_config" = true ]; then
+  exec python3 -B "$SCRIPT_FILE" "$@"
+fi
 exec python3 -B "$SCRIPT_FILE" --config "$CONFIG_FILE" "$@"
